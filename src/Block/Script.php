@@ -21,7 +21,7 @@ class Script implements ArgumentInterface
 
     public function getPosId(): string
     {
-        return $this->config->getMerchantPosiId();
+        return OpenPayU_Configuration::getMerchantPosId();
     }
 
     public function getLanguage(): string

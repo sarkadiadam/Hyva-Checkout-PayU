@@ -35,7 +35,7 @@ class PayU extends Component implements EvaluationInterface
         ) {
             $this->method = $data[PayUConfigInterface::PAYU_METHOD_CODE];
         }
-        $methods = $this->getMethods->execute();
+        $methods = $this->getMethods->execute('payu_gateway');
         foreach ($methods as $method) {
             $this->methods[] = json_decode(json_encode($method), true);
         }

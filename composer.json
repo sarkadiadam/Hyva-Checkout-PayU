@@ -3,7 +3,7 @@
 	"description": "Hyva Checkout compatibility module for PayU",
 	"type": "magento2-module",
 	"require": {
-		"payu/magento24-payment-gateway": "*",
+		"payu/magento24-payment-gateway": "^2.0",
 		"hyva-themes/magento2-compat-module-fallback": "*"
 	},
 	"autoload": {

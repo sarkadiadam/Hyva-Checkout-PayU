@@ -20,7 +20,7 @@ $viewModel = $block->getViewModel();
             }
             let payuSDK;
             try {
-                payuSDK = PayU(<?= $escaper->escapeJs($viewModel->getPosId()) ?>, true);
+                payuSDK = PayU(<?= $escaper->escapeJs($viewModel->getPosId()) ?? 0 ?>, true);
             } catch (e) {
                 payuSDK = null
                 console.log(e)
