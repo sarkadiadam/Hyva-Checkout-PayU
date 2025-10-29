@@ -2,25 +2,32 @@
 
 declare(strict_types=1);
 
-/** @var Template $block */
-/** @var PayU $magewire */
-
-/** @var Escaper $escaper */
-
 use Snowdog\Hyva\Checkout\PayU\Payment\Method\PayU;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 
+/** @var Template $block */
+/** @var PayU $magewire */
+/** @var Escaper $escaper */
+
 ?>
 
-
-<div class="grid grid-cols-5">
+<fieldset class="flex flex-col gap-4 py-2.5 mb-2.5">
+    <legend class="sr-only"><?= $escaper->escapeHtml(__('Choose your payment method')) ?></legend>
     <?php foreach ($magewire->methods as $method): ?>
-        <button type="button"
-                class="w-36 h-12 m-2 p-2 bg-contain bg-center bg-no-repeat hover:bg-container-darker <?php if ($method['value'] == $magewire->method): ?>border-2<?php endif ?>"
-                wire:click="$set('method', '<?= $method['value'] ?>')"
-                style="background-image: url('<?= $method['brandImageUrl'] ?>')" title="<?= $method['name'] ?>"
-        >
-        </button>
+        <label class="flex items-center gap-x-2.5 cursor-pointer">
+            <input type="radio"
+                   name="payu-method"
+                   value="<?= $method['value'] ?>"
+                   wire:click="$set('method', '<?= $method['value'] ?>')"
+                   <?php if ($method['value'] == $magewire->method): ?>checked<?php endif; ?>
+            >
+            <span class="<?php if ($method['value'] == $magewire->method): ?>font-bold<?php endif ?>">
+                <?= $method['name'] ?>
+            </span>
+            <img class="h-8 w-auto shrink-0 object-contain"
+                 src="<?= $method['brandImageUrl'] ?>"
+                 alt="<?= $method['name'] ?>"/>
+        </label>
     <?php endforeach ?>
-</div>
+</fieldset>
